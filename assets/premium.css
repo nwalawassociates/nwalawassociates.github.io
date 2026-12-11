@@ -1,0 +1,64 @@
+/* Premium layer: Lenis, GSAP, Three.js, particles, magnetic/ripple buttons, glass navbar */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* GSAP takes over the old .rv reveal (only when GSAP loaded) */
+html.js .rv.gs{opacity:1;transform:none;transition:none}
+
+/* Glass + shrinking navbar */
+.hdr{transition:min-height .35s ease}
+header.site.solid{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+html.dark header.site.solid{background:rgba(13,26,45,.7)}
+.solid .hdr{min-height:60px}
+.brand .tile{transition:width .35s,height .35s}
+.solid .brand .tile{width:38px;height:38px}
+
+/* Canvases */
+.rb-3d,.rb-pt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.rb-3d{opacity:0;transition:opacity 1.6s ease}
+.rb-3d.on{opacity:1}
+
+/* Magnetic + ripple buttons */
+.btn,.mini,.quick a{position:relative;overflow:hidden}
+.btn{transition:transform .25s,box-shadow .25s,background .25s,color .25s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.mini,.quick a{transition:all .25s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.rb-rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.28;transform:scale(0);animation:rbRip .65s ease-out forwards}
+@keyframes rbRip{to{transform:scale(1);opacity:0}}
+
+/* Loader percentage */
+#intro em{font-style:normal;font-size:12px;letter-spacing:.35em;font-weight:700;opacity:.85}
+
+/* Intro: big centred logo that flies into the hero logo */
+#intro .tile{width:min(240px,56vw);height:auto;aspect-ratio:1/1.1;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 0 10px rgba(255,255,255,.06)}
+#intro .tile img{width:62%}
+#intro.gone{opacity:1;visibility:visible}
+#intro.rb-done{display:none}
+#intro{animation:rbSafe 0s 7s forwards}
+@keyframes rbSafe{to{opacity:0;visibility:hidden}}
+html.js .hero-logo .tile.rb-wait{visibility:hidden;animation:none!important}
+
+/* Hero: logo centred, text centred below it */
+.hero-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:34px}
+.hero-grid>div:first-child{display:flex;flex-direction:column;align-items:center}
+.hero-logo{order:-1;justify-self:center}
+.hero-logo .tile{width:min(230px,50vw)}
+.hero p.lead{margin-left:auto;margin-right:auto}
+.hero .btns,.values{justify-content:center}
+.rb-status{margin:10px 0 0}
+@media(max-width:980px){.hero-logo .tile{width:170px}}
+
+/* ===== Soft navigation buttons (pill style, expanded menu) ===== */
+nav.main{gap:4px}
+nav.main a{border-radius:999px;padding:9px 16px;background:transparent;transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .25s ease}
+nav.main a:not(.cta)::after{display:none}
+nav.main a:not(.cta):hover{background:rgba(255,255,255,.16)}
+nav.main a.act:not(.cta){background:rgba(255,255,255,.22)}
+.solid nav.main a:not(.cta):hover{background:rgba(36,64,101,.09)}
+.solid nav.main a.act:not(.cta){background:rgba(36,64,101,.14);color:var(--navy)}
+nav.main a.cta{padding:10px 20px;box-shadow:0 6px 16px rgba(18,35,64,.18)}
+nav.main a.cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(18,35,64,.25)}
+nav.main a:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+.menu-btn{border-radius:999px;padding:0 18px}
+html.dark .solid nav.main a:not(.cta):hover{background:rgba(169,194,228,.14)}
+html.dark .solid nav.main a.act:not(.cta){background:rgba(169,194,228,.22);color:#fff}
